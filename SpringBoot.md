@@ -23,3 +23,4 @@ The @RequestMapping annotation provides “routing” information. It tells Spri
 
 @EnableAutoConfiguration. This annotation tells Spring Boot to “guess” how you want to configure Spring, based on the jar dependencies that you have added
 
+_You should only ever add one @EnableAutoConfiguration annotation. We generally recommend that you add it to your primary @Configuration class_
