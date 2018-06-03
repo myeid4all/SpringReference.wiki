@@ -177,7 +177,19 @@ public static void main(String[] args) {
     transferService.transfer(100.00, "A123", "C456");
 }
 ```
+> Constructor injection in @Configuration classes is only supported as of Spring Framework 4.3. Note also that there is **no need to specify @Autowired if the target bean defines only one constructor**; in the example above, @Autowired is not necessary on the RepositoryConfig constructor
+
+### @Profile
+he @Profile annotation allows you to indicate that a component is eligible for registration when one or more specified profiles are active.
+```
+@Configuration
+@Profile("default")
+@Profile("development")
+@Profile({"p1", "!p2"}),
+public class StandaloneDataConfig {
+ ...
+}
+```
+> ctx.getEnvironment().setActiveProfiles("profile1", "profile2");
+> -Dspring.profiles.active="profile1,profile2"
 > 
-Constructor injection in @Configuration classes is only supported as of Spring Framework 4.3. Note also that there is no need to specify @Autowired if the target bean defines only one constructor; in the example above, @Autowired is not necessary on the RepositoryConfig constructor
-
-
