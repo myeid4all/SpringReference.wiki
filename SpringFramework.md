@@ -73,6 +73,10 @@ A `WebApplicationContext `variant of AnnotationConfigApplicationContext is avail
 Any classes defined with the @Bean annotation support the regular lifecycle callbacks and can use the `@PostConstruct and @PreDestroy `annotations from JSR-250. The regular Spring lifecycle callbacks are fully supported as well. If a bean implements `InitializingBean, DisposableBean, or Lifecycle`, their respective methods are called by the container.
 The standard set of **`*Aware`** interfaces such as `BeanFactoryAware, BeanNameAware, MessageSourceAware, ApplicationContextAware,` and so on are also fully supported.
 
+To interact with the container’s management of the bean lifecycle, you can implement the Spring `InitializingBean `and `DisposableBean `interfaces. The container calls afterPropertiesSet() for the former and destroy() for the latter to allow the bean to perform certain actions upon initialization and destruction of your beans.
+
+> _Internally, the Spring Framework uses BeanPostProcessor implementations to process any callback interfaces it can find and call the appropriate methods._
+
 Supports specifying arbitrary initialization and destruction callback methods, much like Spring XML’s **init-method and destroy-method** attributes on the bean element
 ```
 public class Foo {
@@ -192,4 +196,9 @@ public class StandaloneDataConfig {
 ```
 > ctx.getEnvironment().setActiveProfiles("profile1", "profile2");
 > -Dspring.profiles.active="profile1,profile2"
-> 
+
+### Scopes
+* Prototype scope: The non-singleton, prototype scope of bean deployment results in the creation of a new bean instance every time a request for that specific bean is made. That is, the bean is injected into another bean or you request it through a getBean() method call on the container. As a rule, use the prototype scope for all stateful beans and the singleton scope for stateless beans.
+
+> _In contrast to the other scopes, Spring does not manage the complete lifecycle of a prototype bean: the container instantiates, configures, and otherwise assembles a prototype object, and hands it to the client, with no further record of that prototype instance. Thus, although initialization lifecycle callback methods are called on all objects regardless of scope, in the case of prototypes, configured destruction lifecycle callbacks are not called. The client code must clean up prototype-scoped objects and release expensive resources that the prototype bean(s) are holding. To get the Spring container to release resources held by prototype-scoped beans, try using a custom bean post-processor, which holds a reference to beans that need to be cleaned up_
+
